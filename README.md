@@ -9,6 +9,20 @@ Chrome Manifest V3 标签页管理插件，支持：
 - 单页/批量保存 Chrome 收藏夹
 - 类目批量关闭与置顶页保护
 
+## 功能演示
+
+### 标签页工作台
+
+集中查看所有窗口中的标签页，支持自动分类、置顶、重复检测、模糊搜索和批量操作。
+
+![TabFlow 标签页工作台](docs/screenshots/tabflow-overview.png)
+
+### 自定义分类规则
+
+支持按网址开头、域名和网址包含内容匹配，可调整优先级、启停、编辑和删除规则。
+
+![TabFlow 自定义分类规则](docs/screenshots/tabflow-custom-rules.png)
+
 ## 本地安装
 
 1. 打开 `chrome://extensions/`。
