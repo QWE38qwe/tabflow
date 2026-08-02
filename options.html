@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TabFlow 设置</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="settings-page">
+  <div class="app-shell settings-shell">
+    <header class="topbar">
+      <a class="brand" href="manager.html" aria-label="返回 TabFlow 管理页">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>TabFlow</span>
+      </a>
+      <div class="settings-top-title"><span>设置</span></div>
+      <div class="top-actions">
+        <a class="button settings-back" href="manager.html">返回管理页</a>
+      </div>
+    </header>
+
+    <aside class="sidebar settings-sidebar">
+      <div class="sidebar-label">设置</div>
+      <nav aria-label="设置页面导航">
+        <a class="nav-item active" href="#api" data-anchor="api">
+          <span class="category-dot"></span><b>DeepSeek API</b><em>01</em>
+        </a>
+        <a class="nav-item" href="#classification" data-anchor="classification">
+          <span class="category-dot c1"></span><b>自动分类</b><em>02</em>
+        </a>
+        <a class="nav-item" href="#privacy" data-anchor="privacy">
+          <span class="category-dot c4"></span><b>收藏与隐私</b><em>03</em>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="workspace settings-workspace">
+      <form id="settingsForm" class="settings-content">
+        <section class="settings-section" id="api" data-settings-section>
+          <header class="settings-section-heading">
+            <div><p class="eyebrow">连接</p><h1>DeepSeek API</h1></div>
+          </header>
+
+          <div class="settings-card field-stack">
+            <label class="field field-wide">
+              <span>API Key</span>
+              <div class="field-row">
+                <input id="apiKey" type="password" placeholder="sk-…" autocomplete="off">
+                <button type="button" id="toggleKey">显示</button>
+                <button type="button" id="testKey">测试</button>
+              </div>
+              <small id="testStatus" aria-live="polite"></small>
+            </label>
+            <div class="field-grid">
+              <label class="field"><span>模型</span><input id="model" value="deepseek-chat"></label>
+              <label class="field"><span>API 地址</span><input id="baseUrl" value="https://api.deepseek.com"></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section" id="classification" data-settings-section>
+          <header class="settings-section-heading">
+            <div><p class="eyebrow">整理</p><h1>自动分类</h1></div>
+            <button type="button" class="button primary" id="addRule">新增规则</button>
+          </header>
+
+          <label class="setting-toggle-row">
+            <b>打开管理页后自动分类</b>
+            <span class="toggle-control">
+              <input id="autoClassify" type="checkbox" checked>
+              <i></i>
+            </span>
+          </label>
+
+          <div class="rules-section">
+            <div class="rules-heading">
+              <b>匹配规则</b>
+              <span id="ruleSummary">0 条</span>
+            </div>
+            <div id="ruleList" class="rule-list" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="settings-section" id="privacy" data-settings-section>
+          <header class="settings-section-heading">
+            <div><p class="eyebrow">本地</p><h1>收藏与隐私</h1></div>
+          </header>
+
+          <div class="settings-card field-stack">
+            <label class="setting-toggle-row">
+              <b>AI 语义搜索</b>
+              <span class="toggle-control">
+                <input id="semanticSearch" type="checkbox" checked>
+                <i></i>
+              </span>
+            </label>
+            <div class="field-grid">
+              <label class="field">
+                <span>发送范围</span>
+                <select id="dataScope">
+                  <option value="title_path">标题、域名及路径</option>
+                  <option value="title">仅页面标题</option>
+                  <option value="domain">仅域名</option>
+                </select>
+              </label>
+              <label class="field"><span>默认收藏文件夹</span><input id="bookmarkFolder" value="TabFlow"></label>
+            </div>
+          </div>
+        </section>
+
+        <footer class="settings-actions">
+          <span id="saveState" aria-live="polite"></span>
+          <div>
+            <button type="button" class="button danger-ghost" id="clearKey">删除密钥</button>
+            <button class="button primary" type="submit">保存设置</button>
+          </div>
+        </footer>
+      </form>
+    </main>
+  </div>
+
+  <dialog id="ruleDialog" class="rule-dialog">
+    <form id="ruleForm">
+      <header class="rule-dialog-head">
+        <h2 id="ruleDialogTitle">新增规则</h2>
+        <button type="button" class="dialog-close" id="closeRuleDialog" aria-label="关闭">×</button>
+      </header>
+      <input id="ruleId" type="hidden">
+      <div class="rule-form-grid">
+        <label class="field"><span>分类名称</span><input id="ruleCategory" maxlength="20" placeholder="GitHub" autocomplete="off" required></label>
+        <label class="field">
+          <span>匹配方式</span>
+          <select id="ruleMatchType">
+            <option value="prefix">网址开头是</option>
+            <option value="domain">域名是</option>
+            <option value="contains">网址包含</option>
+          </select>
+        </label>
+        <label class="field"><span>匹配内容</span><input id="rulePattern" placeholder="https://github.com/" autocomplete="off" required><small id="rulePatternHint"></small></label>
+        <label class="setting-toggle-row">
+          <b>启用规则</b>
+          <span class="toggle-control">
+            <input id="ruleEnabled" type="checkbox" checked>
+            <i></i>
+          </span>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancelRule">取消</button>
+        <button type="submit" class="primary-dialog-action">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toastRegion" class="toast-region"></div>
+  <script src="options.js"></script>
+</body>
+</html>

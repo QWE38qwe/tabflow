@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TabFlow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandButton" aria-label="查看全部标签页">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>TabFlow</span>
+      </button>
+      <label class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索标题、网址，或输入“最近看的设计资料”" autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </label>
+      <div class="top-actions">
+        <span class="ai-status" id="aiStatus"><span class="status-dot"></span><span>准备就绪</span></span>
+        <button class="icon-btn" id="refreshButton" title="刷新" aria-label="刷新">↻</button>
+        <button class="icon-btn" id="settingsButton" title="设置" aria-label="设置">⚙</button>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <div class="sidebar-label">工作区</div>
+      <nav id="primaryNav">
+        <button class="nav-item active" data-view="all"><span>◫</span><b>全部标签</b><em id="allCount">0</em></button>
+        <button class="nav-item" data-view="pinned"><span>↑</span><b>已置顶</b><em id="pinnedCount">0</em></button>
+        <button class="nav-item" data-view="duplicates"><span>⧉</span><b>重复页面</b><em id="duplicateCount">0</em></button>
+      </nav>
+      <div class="sidebar-label row-label"><span>自动分类</span><button id="classifyButton" title="按规则和 AI 重新分类">↻</button></div>
+      <nav id="categoryNav" class="category-nav"></nav>
+      <div class="sidebar-label">窗口</div>
+      <nav id="windowNav"></nav>
+      <div class="privacy-note"><span>✓</span><div><b>隐私优先</b><small>API Key 仅保存在本机</small></div></div>
+    </aside>
+
+    <main class="workspace">
+      <section class="hero">
+        <div><p class="eyebrow" id="eyebrow">浏览器工作台</p><h1 id="viewTitle">全部标签</h1><p id="viewSubtitle">把散落的注意力，重新整理成清晰的工作流。</p></div>
+        <div class="metric-strip">
+          <button class="metric" data-metric="tabs"><strong id="tabMetric">0</strong><span>页面</span></button>
+          <button class="metric warn" data-metric="duplicates"><strong id="duplicateMetric">0</strong><span>可清理</span></button>
+          <button class="metric" data-metric="pinned"><strong id="pinnedMetric">0</strong><span>置顶</span></button>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="toolbar-left"><button class="check-button" id="selectAllButton">□</button><span id="resultSummary">正在读取标签页…</span></div>
+        <div class="toolbar-right">
+          <button class="button secondary" id="dedupeButton">清理重复页</button>
+          <select id="sortSelect" aria-label="排序"><option value="recent">最近访问</option><option value="title">标题</option><option value="domain">域名</option></select>
+        </div>
+      </section>
+      <section id="content" class="content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div class="selection-bar" id="selectionBar">
+    <strong><span id="selectionCount">0</span> 个页面已选择</strong>
+    <span class="selection-spacer"></span>
+    <button data-bulk="pin">置顶</button><button data-bulk="bookmark">收藏</button><button data-bulk="window">移到新窗口</button><button class="danger" data-bulk="close">关闭</button>
+  </div>
+  <div id="toastRegion" class="toast-region"></div>
+  <dialog id="dialog"><form method="dialog"><div id="dialogBody"></div></form></dialog>
+  <script src="manager.js"></script>
+</body>
+</html>

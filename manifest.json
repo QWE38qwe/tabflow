@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "TabFlow",
+  "version": "0.1.0",
+  "description": "智能标签页管理：置顶、去重、AI 分类、语义搜索与收藏。",
+  "permissions": ["tabs", "bookmarks", "storage"],
+  "host_permissions": ["https://api.deepseek.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "打开 TabFlow" },
+  "options_page": "options.html",
+  "commands": {
+    "open-manager": {
+      "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" },
+      "description": "打开 TabFlow"
+    }
+  }
+}
