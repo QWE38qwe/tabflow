@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TabFlow 隐私政策</title>
+  <style>
+    :root{color-scheme:light;font-family:"Avenir Next","PingFang SC",sans-serif;color:#17192a;background:#f5f5f0}
+    body{margin:0}.page{width:min(760px,calc(100% - 40px));margin:0 auto;padding:72px 0 100px}
+    h1{margin:0 0 8px;font-family:"Iowan Old Style","Songti SC",serif;font-size:42px;letter-spacing:-1px}
+    h2{margin:38px 0 12px;font-size:18px}p,li{color:#555a6c;line-height:1.75}
+    .meta{margin:0 0 44px;color:#858996;font-size:13px}a{color:#5456d6}
+    code{padding:2px 5px;border-radius:4px;background:#e9e8fb;color:#4446a5}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>TabFlow 隐私政策</h1>
+    <p class="meta">生效日期：2026 年 8 月 5 日</p>
+
+    <p>TabFlow 是一款用于整理当前浏览器标签页的 Chrome 扩展。本政策说明 TabFlow 如何处理用户数据。</p>
+
+    <h2>本地处理的数据</h2>
+    <p>TabFlow 会读取当前打开标签页的标题、网址、窗口信息和最近访问时间，用于展示、搜索、分类、去重、置顶、移动和关闭标签页。分类缓存、自定义规则、置顶网址、收藏夹名称、功能设置和用户提供的 API Key 均保存在 <code>chrome.storage.local</code> 中。</p>
+
+    <h2>发送给 AI 服务的数据</h2>
+    <p>只有在用户主动配置 API Key 并启用或触发 AI 分类、语义搜索时，TabFlow 才会向用户配置的 API 服务发送数据。默认服务为 DeepSeek。根据用户选择的数据范围，发送内容可能包括：</p>
+    <ul>
+      <li>标签页标题；</li>
+      <li>域名，或域名及网址路径；</li>
+      <li>用户输入的语义搜索词。</li>
+    </ul>
+    <p>TabFlow 不会发送页面正文、Cookie、表单内容、收藏夹内容或 API Key。API Key 仅用于请求鉴权并保存在当前浏览器本地。第三方 API 服务对请求数据的处理受其自身隐私政策约束。</p>
+
+    <h2>收藏夹权限</h2>
+    <p>当用户主动执行收藏操作时，TabFlow 使用收藏夹权限查找或创建指定文件夹，并保存用户选中的标签页。收藏夹内容不会发送给 TabFlow 开发者或 AI 服务。</p>
+
+    <h2>数据共享、出售与分析</h2>
+    <p>TabFlow 不运营用于接收用户数据的服务器，不使用广告或分析 SDK，不出售用户数据。除用户主动启用 AI 功能时向其配置的 API 服务发送上述必要数据外，TabFlow 不与其他第三方共享用户数据。</p>
+
+    <h2>数据保留与删除</h2>
+    <p>本地设置和缓存会一直保留，直到用户在设置中删除、清除扩展数据或卸载扩展。第三方 API 服务的数据保留规则由相应服务提供商决定。</p>
+
+    <h2>权限说明</h2>
+    <ul>
+      <li><code>tabs</code>：读取和整理当前打开的标签页。</li>
+      <li><code>bookmarks</code>：按用户操作保存选中的标签页。</li>
+      <li><code>storage</code>：在本地保存设置、规则和分类缓存。</li>
+      <li><code>https://api.deepseek.com/*</code>：执行用户启用的 AI 分类、语义搜索和连接测试。</li>
+    </ul>
+
+    <h2>政策更新</h2>
+    <p>如数据处理方式发生实质变化，本政策会同步更新，并在适用情况下通过扩展更新或项目页面告知用户。</p>
+
+    <h2>联系我们</h2>
+    <p>如有隐私问题，请通过 <a href="https://github.com/QWE38qwe/tabflow/issues">GitHub Issues</a> 联系。</p>
+  </main>
+</body>
+</html>

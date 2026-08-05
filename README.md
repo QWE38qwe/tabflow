@@ -44,3 +44,7 @@ Chrome Manifest V3 标签页管理插件，支持：
 ## License
 
 [MIT](LICENSE)
+
+## 隐私
+
+[TabFlow 隐私政策](https://qwe38qwe.github.io/tabflow/privacy.html)
